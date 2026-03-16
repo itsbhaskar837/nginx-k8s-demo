@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-devops
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nginx-devops
+  template:
+    metadata:
+      labels:
+        app: nginx-devops
+    spec:
+      containers:
+      - name: nginx
+        image: nginx-devops:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
